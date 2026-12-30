@@ -34,3 +34,6 @@ src.zip
 
 # Any credentials file, such as the one MongoDB Atlas downloads
 *.env
+
+# The backend has its own repo: KanhaiyaChauhan037/portfolio-ai-assistant
+/backend/
