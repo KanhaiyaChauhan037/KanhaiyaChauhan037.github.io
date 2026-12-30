@@ -1,5 +1,0 @@
--r requirements.txt
-google-genai>=1.75,<3
-langgraph>=0.6,<2
-numpy>=1.26,<3
-faiss-cpu>=1.9,<2
