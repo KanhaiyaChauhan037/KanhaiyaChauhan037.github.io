@@ -2,7 +2,7 @@ import { Fragment, useState } from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi";
 import Reveal from "../components/Reveal";
-import { projectsData } from "../data/portfolio";
+import { caseStudy, projectsData } from "../data/portfolio";
 
 const aiProjects = projectsData.filter((project) => project.category === "Generative AI");
 const otherProjects = projectsData.filter((project) => project.category !== "Generative AI");
@@ -55,6 +55,18 @@ function Projects({ onOpenAI }) {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="card case">
+          <div>
+            <h3>{caseStudy.title}</h3>
+            <p>{caseStudy.problem}</p>
+          </div>
+          <dl>
+            {caseStudy.decisions.map(([title, detail]) => (
+              <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
+            ))}
+          </dl>
+        </Reveal>
 
         <div className="projects-bar">
           <h3>Web and mobile</h3>

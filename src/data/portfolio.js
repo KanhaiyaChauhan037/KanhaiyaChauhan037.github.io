@@ -146,7 +146,7 @@ export const projectsData = [
   {
     id: 10,
     aiId: "recruiter",
-    flow: ["React assistant", "FastAPI backend", "Retrieval over resume", "Optional Gemini generation"],
+    flow: ["React assistant", "FastAPI backend", "LangGraph intent routing", "Retrieval with sources", "Grounded answer, Gemini optional"],
     title: "AI Recruiter Portfolio",
     category: "Generative AI",
     type: "Individual",
@@ -419,3 +419,39 @@ export const education = [
   { title: "Full Stack Web Development", place: "Masai School", period: "Apr 2022 – Dec 2022" },
   { title: "Bachelor of Arts", place: "SUKSN University", period: "Aug 2019 – Apr 2022" },
 ];
+
+// Every line below is backed by the resume or by the code in /backend.
+export const roleFit = [
+  {
+    role: "Generative AI Engineer",
+    proof: [
+      ["LLM features in a product", "AI-generated match summaries from live scorecard data at CricClubs"],
+      ["RAG", "Retrieval over my own documents with cited sources, using a sparse index plus optional Gemini embeddings and FAISS"],
+      ["Agentic workflows", "A LangGraph graph that routes each question by intent before it retrieves or answers"],
+      ["Reliable AI", "Grounded prompts, relevance thresholds, a no-AI fallback and automated tests"],
+    ],
+  },
+  {
+    role: "Full Stack + GenAI Engineer",
+    proof: [
+      ["Frontend", "35+ client homepages with Next.js and TypeScript, including branding and custom domains"],
+      ["Mobile", "55+ customized Android and iOS apps with React Native"],
+      ["Backend and APIs", "Node.js API modules at 86 Agency, FastAPI for my AI project, Agora and Firebase integrations"],
+      ["AI end to end", "Designed, built and tested an AI assistant from the React interface to the Python API"],
+    ],
+  },
+];
+
+export const caseStudy = {
+  title: "How I built the AI Recruiter",
+  problem:
+    "Recruiters have little time and specific questions. I wanted an assistant that answers from my real experience, shows where each answer came from, and says so when it doesn't know.",
+  decisions: [
+    ["Route before retrieving", "A LangGraph workflow sorts each question into resume, interview, availability or knowledge, so simple requests never need a model call."],
+    ["Hybrid retrieval", "A sparse index finds exact terms. When enabled, Gemini embeddings in FAISS add matches by meaning, and weak matches are dropped by score."],
+    ["Grounded answers", "The model may use only the retrieved facts. Answers about my work list their sources, and with no evidence the assistant says it can't verify it."],
+    ["Prompt-injection defence", "Questions, history and documents are passed as data, not instructions, and assistant messages sent by the browser are never trusted."],
+    ["Works when the AI fails", "If Gemini is missing or returns an error, the assistant answers directly from the retrieved sources and labels that mode."],
+    ["Safe public API", "FastAPI with strict input validation, request size limits, per-client rate limiting and an allowed-origins list."],
+  ],
+};

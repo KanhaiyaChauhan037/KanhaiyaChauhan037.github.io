@@ -38,9 +38,10 @@ function Home({ onOpenAI }) {
           <h1>Kanhaiya Chauhan</h1>
           <p className="hero-role">{text}<Cursor cursorColor="#ea580c" /></p>
           <p className="hero-text">
-            Full Stack Developer with 3+ years of experience building client-specific web and mobile
-            applications using MERN, Next.js and React Native. I work on REST API development and
-            AI-generated cricket match summaries, with hands-on RAG and agentic AI project exposure.
+            I build Generative AI features and the products around them. At CricClubs I turn live
+            scorecard data into AI-generated match summaries, and I built a RAG assistant with
+            FastAPI and LangGraph. Behind that are 3+ years of full stack work with MERN, Next.js and
+            React Native.
           </p>
           <div className="hero-actions">
             <button type="button" className="hero-btn hero-btn-main" onClick={() => onOpenAI("chat")}><HiSparkles aria-hidden />Ask my AI</button>

@@ -147,6 +147,21 @@ details li::marker { color: var(--accent); }
 .about-edu li + li { border-top: 1px solid var(--line); }
 .about-edu span { color: var(--muted); }
 
+/* Role fit and case study */
+.fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.section .fit-card h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; }
+.fit-card dl { margin-top: 14px; }
+.fit-card dl > div { padding-block: 16px; }
+.fit-card dl > div + div { border-top: 1px solid var(--line); }
+.fit-card dt, .case dt { color: var(--accent); font-weight: 700; }
+.fit-card dd, .case dd { color: var(--muted); }
+.case { margin-top: 20px; padding: clamp(24px, 3.6vw, 48px); }
+.section .case h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; }
+.case > div p { max-width: 75ch; margin-top: 12px; font-size: 18px; }
+.case dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; margin-top: 32px; }
+.case dl > div { padding-top: 16px; border-top: 2px solid var(--orbit); }
+.case dd { margin-top: 4px; font-size: 16px; }
+
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .skills-grid > .card { padding: 24px; }
@@ -236,7 +251,7 @@ details li::marker { color: var(--accent); }
 .contact footer { margin-top: 56px; color: var(--muted); font-size: 15px; text-align: center; }
 
 @media (max-width: 1100px) {
-  .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid, .projects-grid, .case dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .menu-btn { display: grid; }
@@ -244,7 +259,7 @@ details li::marker { color: var(--accent); }
   .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 14px 16px 22px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 12px 16px; color: var(--ink); font-size: 19px; }
-  .about-grid, .ai-projects, .gh-grid, .contact-card { grid-template-columns: minmax(0, 1fr); }
+  .about-grid, .ai-projects, .fit-grid, .gh-grid, .contact-card { grid-template-columns: minmax(0, 1fr); }
   .about-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .about-edu { grid-template-columns: minmax(0, 1fr); }
   .timeline-line { left: 8px; }
@@ -255,7 +270,7 @@ details li::marker { color: var(--accent); }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .section h2 { margin-bottom: 28px; }
-  .skills-grid, .projects-grid { grid-template-columns: minmax(0, 1fr); }
+  .skills-grid, .projects-grid, .case dl { grid-template-columns: minmax(0, 1fr); }
   .about-stats .card { padding: 16px 12px; }
   .about-stats strong { font-size: 36px; }
   .about-stats span { font-size: 14px; line-height: 1.3; }

@@ -33,7 +33,7 @@
       "id": "recruiter",
       "title": "AI Recruiter Portfolio",
       "source": "Public resume",
-      "text": "Kanhaiya built an AI Recruiter Portfolio with Python, FastAPI, React and RAG. It provides resume-based retrieval and job-fit analysis. He designed a RAG architecture supporting the Gemini API, LangGraph and FAISS. This project reflects hands-on exposure to prompt engineering, embeddings, vector search and agentic AI.",
+      "text": "Kanhaiya built an AI Recruiter Portfolio with Python, FastAPI, React and RAG. It provides resume-based retrieval and job-fit analysis. He designed a RAG architecture supporting the Gemini API, LangGraph and FAISS. A LangGraph workflow routes each question by intent before retrieval. Retrieval uses a sparse index with optional Gemini embeddings in FAISS, answers cite their sources, and the assistant falls back to source-only answers if the AI is unavailable. The API validates input and applies rate limiting. This project reflects hands-on exposure to prompt engineering, embeddings, vector search and agentic AI.",
       "keywords": "ai experience rag retrieval augmented generation agentic agent fastapi python gemini langgraph faiss embeddings vector search prompt engineering recruiter portfolio project architecture ai experience ai experience"
     },
     {
