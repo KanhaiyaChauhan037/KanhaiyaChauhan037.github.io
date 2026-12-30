@@ -22,13 +22,13 @@ export const experienceData = [
     type: "Professional",
     status: "Current",
     description:
-      "Building customized web and mobile cricket applications with Next.js, TypeScript and React Native, along with real-time match features and AI-generated match summaries.",
+      "I build cricket websites and mobile apps for clients, work on live match features, and use AI to turn scorecards into match summaries people can read.",
     responsibilities: [
-      "Built 35+ customized client homepages using Next.js and TypeScript, supporting client-specific layouts, branding, subdomains and custom domain configurations",
-      "Built 55+ customized mobile applications across Android and iOS using React Native, tailored to individual client requirements",
-      "Implemented win-prediction functionality and collaborated on live commentary, live scoring and real-time match updates",
-      "Developed AI-generated cricket match summaries using live scorecard data",
-      "Integrated REST APIs and real-time data with Redux Toolkit and RTK Query; supported feature delivery with automated testing and AI-assisted development tools",
+      "Built 35+ client homepages in Next.js and TypeScript, each with its own layout, branding and domain",
+      "Built 55+ Android and iOS apps in React Native, each customized for one client",
+      "Added win prediction, and worked with the team on live scoring, commentary and match updates",
+      "Built AI-generated match summaries from live scorecard data",
+      "Connected REST APIs and live data using Redux Toolkit and RTK Query, with automated tests to support releases",
     ],
     technologies: [
       "Next.js",
@@ -61,7 +61,7 @@ export const experienceData = [
     type: "Professional",
     status: "Completed",
     description:
-      "Developed production web and mobile applications, backend API modules and third-party integrations.",
+      "I worked on web and mobile apps that went to production, and on the APIs and outside services behind them.",
     responsibilities: [
       "Developed production web and mobile applications using React.js, Next.js, React Native and Node.js",
       "Developed backend API modules and integrated third-party services, including Agora and Firebase",
@@ -92,7 +92,7 @@ export const experienceData = [
     type: "Professional",
     status: "Completed",
     description:
-      "Developed React.js security dashboards and REST API integrations for threat intelligence visualization.",
+      "I built React dashboards and API integrations that made security threat data easier to understand.",
     responsibilities: [
       "Developed React.js security dashboards",
       "Integrated REST APIs for threat intelligence visualization",
@@ -110,7 +110,7 @@ export const experienceData = [
     type: "Internship",
     status: "Completed",
     description:
-      "Built full stack MERN applications and supported backend integration, deployment and analytics.",
+      "I built full stack MERN apps and supported backend integration, deployment and analytics.",
     responsibilities: [
       "Built full stack MERN applications",
       "Supported backend integration, deployment and analytics",
@@ -133,7 +133,7 @@ export const projectsData = [
     status: "Work Project",
     techStack: ["Generative AI", "LLM Integration", "Live Scorecard Data"],
     description:
-      "Worked on generating readable cricket match summaries from live scorecard data as part of the CricClubs sports application.",
+      "A scorecard tells you the numbers, not the story. I worked on using AI to turn live scorecard data into a match summary fans can actually read.",
     features: [
       "Uses live scorecard data as input",
       "Generates readable match summaries with AI",
@@ -153,7 +153,7 @@ export const projectsData = [
     status: "Live",
     techStack: ["Python", "FastAPI", "React", "RAG", "Gemini API", "LangGraph", "FAISS"],
     description:
-      "Built resume-based retrieval and job-fit analysis, and designed a RAG architecture supporting the Gemini API, LangGraph and FAISS.",
+      "The assistant on this site. Ask it about my work and it answers from my resume with sources, or paste a job description and see how well I match.",
     features: [
       "Resume-based retrieval with cited sources",
       "Job-fit analysis against documented skills",
@@ -176,7 +176,7 @@ export const projectsData = [
     status: "Work Project",
     techStack: ["Next.js", "TypeScript", "REST APIs"],
     description:
-      "Built reusable league management and client-specific public portal modules with custom homepage and domain support.",
+      "Reusable building blocks for cricket league websites, so each client gets their own homepage and domain.",
     features: [
       "Reusable league management modules",
       "Client-specific public portal modules",
@@ -198,7 +198,7 @@ export const projectsData = [
     status: "Live",
     techStack: ["React.js", "Node.js", "MongoDB", "Redux"],
     description:
-      "Worked on shipping platform workflows and third-party e-commerce integrations for LogyXPS.",
+      "A shipping platform for online sellers. I worked on its shipping workflows and on syncing orders from Shopify and WooCommerce.",
     features: [
       "Shipping platform workflows",
       "Third-party e-commerce integrations",
@@ -220,7 +220,7 @@ export const projectsData = [
     status: "Live",
     techStack: ["React", "Next.js", "RTK Query", "Node.js", "Socket.io"],
     description:
-      "CricArabia is a comprehensive cricket application designed for cricket enthusiasts across the Arab region. The app provides real-time cricket scores, match updates, player statistics, and tournament information.",
+      "A cricket app for fans across the Arab region, with live scores, match updates, player stats and tournament news.",
     features: [
       "Live Cricket Scores & Commentary",
       "Match Schedules & Fixtures",
@@ -249,7 +249,7 @@ export const projectsData = [
     status: "Work Project",
     techStack: ["React Native", "Node.js", "Firebase", "Agora"],
     description:
-      "EMS Connect is an organizational meeting app designed to streamline internal communication. Admins can manage employees, create news alerts, schedule meetings, and organize events across the entire organization. It’s built to enhance collaboration and administrative control.",
+      "An app that keeps a whole organization in touch. Admins manage staff, post news, plan events and run video meetings from their phone.",
     features: [
       "Employee management",
       "News alerts",
@@ -282,7 +282,7 @@ export const projectsData = [
       "Chakra UI",
     ],
     description:
-      "A comprehensive MERN stack e-commerce platform featuring mobile, electronics, and grocery products with secure payment integration and user authentication.",
+      "An online store I built alone in 15 days, from login and product pages to the cart and Razorpay payments.",
     features: [
       "User authentication & authorization",
       "Product catalog with categories",
@@ -316,7 +316,7 @@ export const projectsData = [
       "Chakra UI",
     ],
     description:
-      "A comprehensive email marketing platform clone featuring campaign management, automation, and analytics capabilities.",
+      "A five-day team build of an email marketing tool, with campaigns, templates and analytics.",
     features: [
       "Email campaign creation",
       "User management system",
@@ -349,7 +349,7 @@ export const projectsData = [
       "Chakra UI",
     ],
     description:
-      "A beauty and cosmetics e-commerce platform featuring a wide range of personal care products with modern UI/UX design.",
+      "A beauty store built by five of us in five days, with filters, a cart and order tracking.",
     features: [
       "Product browsing & filtering",
       "User registration & login",
@@ -374,7 +374,7 @@ export const projectsData = [
     status: "Live",
     techStack: ["HTML", "CSS", "JavaScript"],
     description:
-      "A responsive YouTube clone with video player functionality, search capabilities, and modern interface design.",
+      "A two-day practice project in plain JavaScript, with search and a working video player.",
     features: [
       "Video player interface",
       "Search functionality",
@@ -399,7 +399,7 @@ export const projectsData = [
     status: "Live",
     techStack: ["HTML", "CSS", "JavaScript"],
     description:
-      "A job search platform clone featuring job listings, company profiles, and application management system.",
+      "A four-day team project in plain JavaScript, with job search, filters and company profiles.",
     features: [
       "Job search & filtering",
       "Company profiles",
@@ -425,19 +425,19 @@ export const roleFit = [
   {
     role: "Generative AI Engineer",
     proof: [
-      ["LLM features in a product", "AI-generated match summaries from live scorecard data at CricClubs"],
-      ["RAG", "Retrieval over my own documents with cited sources, using a sparse index plus optional Gemini embeddings and FAISS"],
-      ["Agentic workflows", "A LangGraph graph that routes each question by intent before it retrieves or answers"],
-      ["Reliable AI", "Grounded prompts, relevance thresholds, a no-AI fallback and automated tests"],
+      ["LLM features in a product", "At CricClubs, I worked on AI that writes match summaries from live scorecards"],
+      ["RAG", "My assistant finds the right facts first, then answers and shows its sources. It uses a sparse index, with optional Gemini embeddings in FAISS"],
+      ["Agentic workflows", "I used LangGraph to work out what someone is asking before the assistant searches or answers"],
+      ["Reliable AI", "It sticks to known facts, ignores weak matches, still works if the AI is down, and has automated tests"],
     ],
   },
   {
     role: "Full Stack + GenAI Engineer",
     proof: [
-      ["Frontend", "35+ client homepages with Next.js and TypeScript, including branding and custom domains"],
-      ["Mobile", "55+ customized Android and iOS apps with React Native"],
-      ["Backend and APIs", "Node.js API modules at 86 Agency, FastAPI for my AI project, Agora and Firebase integrations"],
-      ["AI end to end", "Designed, built and tested an AI assistant from the React interface to the Python API"],
+      ["Frontend", "35+ client homepages in Next.js and TypeScript, each with its own branding and domain"],
+      ["Mobile", "55+ Android and iOS apps in React Native, customized client by client"],
+      ["Backend and APIs", "Node.js APIs at 86 Agency, FastAPI for my AI project, plus Agora and Firebase"],
+      ["AI end to end", "I built my AI assistant from the React screen to the Python API, and tested both"],
     ],
   },
 ];
@@ -445,13 +445,13 @@ export const roleFit = [
 export const caseStudy = {
   title: "How I built the AI Recruiter",
   problem:
-    "Recruiters have little time and specific questions. I wanted an assistant that answers from my real experience, shows where each answer came from, and says so when it doesn't know.",
+    "Recruiters are busy and have specific questions. I wanted something that answers from my real experience, shows where the answer came from, and admits when it doesn't know.",
   decisions: [
-    ["Route before retrieving", "A LangGraph workflow sorts each question into resume, interview, availability or knowledge, so simple requests never need a model call."],
-    ["Hybrid retrieval", "A sparse index finds exact terms. When enabled, Gemini embeddings in FAISS add matches by meaning, and weak matches are dropped by score."],
-    ["Grounded answers", "The model may use only the retrieved facts. Answers about my work list their sources, and with no evidence the assistant says it can't verify it."],
-    ["Prompt-injection defence", "Questions, history and documents are passed as data, not instructions, and assistant messages sent by the browser are never trusted."],
-    ["Works when the AI fails", "If Gemini is missing or returns an error, the assistant answers directly from the retrieved sources and labels that mode."],
-    ["Safe public API", "FastAPI with strict input validation, request size limits, per-client rate limiting and an allowed-origins list."],
+    ["Intent routing", "LangGraph sorts each question by what the person wants, like my resume, an interview or my experience. Simple requests never need the AI model."],
+    ["Hybrid search", "A sparse index finds exact words. When switched on, Gemini embeddings in FAISS also find things that mean the same. Weak matches are dropped."],
+    ["Answers backed by sources", "The model is told to use only the facts it was given. Answers about my work show their sources, and if nothing is found, it says so."],
+    ["Prompt-injection protection", "Against prompt injection, questions and documents are treated as data, not commands. Old replies sent back by the browser are never trusted."],
+    ["Reliable when the AI fails", "If Gemini fails or isn't set up, the assistant answers straight from its sources and says so."],
+    ["Secure public API", "The FastAPI backend checks every input, limits request size and speed, and only accepts websites on its allowed list."],
   ],
 };

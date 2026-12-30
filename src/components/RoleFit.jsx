@@ -5,7 +5,7 @@ function RoleFit() {
   return (
     <section id="role-fit" className="section glow-right">
       <div className="wrap">
-        <Reveal as="h2">Where I fit in your team</Reveal>
+        <Reveal as="h2">How I can help your team</Reveal>
         <div className="fit-grid">
           {roleFit.map(({ role, proof }, index) => (
             <Reveal key={role} className="card fit-card" delay={index * 0.08}>
