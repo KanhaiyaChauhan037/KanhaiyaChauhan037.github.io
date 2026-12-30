@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
         env:
           CI: false
+          REACT_APP_AI_API_URL: https://portfolio-ai-assistant-vert.vercel.app
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
