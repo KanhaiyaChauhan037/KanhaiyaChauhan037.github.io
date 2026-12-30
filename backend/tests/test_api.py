@@ -7,6 +7,7 @@ os.environ["GEMINI_API_KEY"]=""
 os.environ["GEMINI_MODEL"]=""
 os.environ["SMTP_HOST"]=""
 os.environ["RATE_LIMIT_PER_MINUTE"]="100"
+os.environ["MONGODB_URI"]=""
 os.environ["DATA_DIR"]=tempfile.mkdtemp()
 
 from fastapi.testclient import TestClient
@@ -63,6 +64,28 @@ class API(unittest.TestCase):
         self.assertEqual(self.c.post("/api/interview-request",json={**req,"consent":False}).status_code,422)
         self.assertEqual(self.c.post("/api/interview-request",json={**req,"website":"bot"}).status_code,400)
 
+    def test_interview_saved_in_mongodb(self):
+        import storage
+        req={"name":"Test Person","email":"test@example.com","company":"Acme","role":"GenAI","consent":True}
+        env={"MONGODB_URI":"mongodb+srv://user:<db_password>@example.invalid/","MONGODB_PASSWORD":"p@ss/word"}
+        with patch.dict(os.environ,env), patch("storage.collection") as collection:
+            self.assertEqual(storage.mongo_uri(),"mongodb+srv://user:p%40ss%2Fword@example.invalid/")
+            r=self.c.post("/api/interview-request",json=req)
+            self.assertEqual(r.status_code,201)
+            saved=collection.return_value.insert_one.call_args.args[0]
+            self.assertEqual((saved["_id"],saved["company"]),(r.json()["reference"],"Acme"))
+            collection.return_value.insert_one.side_effect=RuntimeError("secret details")
+            r=self.c.post("/api/interview-request",json=req)
+            self.assertEqual(r.status_code,503)
+            self.assertNotIn("secret",r.text)
+
+    def test_storage_choice(self):
+        import storage
+        with patch.dict(os.environ,{"MONGODB_URI":"mongodb+srv://user:<db_password>@example.invalid/","MONGODB_PASSWORD":""}):
+            self.assertEqual(storage.backend_name(),"sqlite")
+            with patch.dict(os.environ,{"VERCEL":"1"}):
+                self.assertEqual(storage.backend_name(),"unavailable")
+
     def test_validation_and_origin(self):
         self.assertEqual(self.c.post("/api/chat",json={"message":" "}).status_code,422)
         self.assertEqual(self.c.post("/api/chat",json={"message":"x"*1201}).status_code,422)
@@ -71,8 +94,22 @@ class API(unittest.TestCase):
 
     def test_mocked_ai_and_fallback(self):
         with patch.dict(os.environ,{"GEMINI_API_KEY":"test","GEMINI_MODEL":"test"}):
-            with patch.object(PROVIDER,"generate",return_value="Kanhaiya worked on match summaries."):
-                self.assertEqual(chat("AI match summaries",[])["mode"],"gemini")
+            import workflow
+            self.addCleanup(workflow.CACHE.clear)
+            good={"kind":"answered","answer":"Kanhaiya built 35+ client homepages.","source_ids":["cricclubs"]}
+            with patch.object(PROVIDER,"generate",return_value=good), patch.object(PROVIDER,"_ask",return_value={"all_supported":True}):
+                result=chat("How many homepages?",[])
+                self.assertEqual((result["mode"],result["answer"]),("gemini",good["answer"]))
+                self.assertEqual(result["sources"][0]["id"],"cricclubs")
+            with patch.object(PROVIDER,"generate",side_effect=AssertionError("should use the saved answer")):
+                self.assertEqual(chat("how many homepages",[])["answer"],good["answer"])
+            # A made-up number is caught by code, even if the AI check says yes.
+            with patch.object(PROVIDER,"generate",return_value={**good,"answer":"He built 500 apps."}), patch.object(PROVIDER,"_ask",return_value={"all_supported":True}):
+                self.assertIn("rather not guess",chat("How many apps?",[])["answer"])
+            with patch.object(PROVIDER,"generate",return_value={**good,"answer":"He worked at Google."}), patch.object(PROVIDER,"_ask",return_value={"all_supported":False}):
+                self.assertNotIn("Google",chat("Where did he work?",[])["answer"])
+            with patch.object(PROVIDER,"generate",return_value={"kind":"off_topic","answer":"Paris","source_ids":[]}):
+                self.assertNotIn("Paris",chat("Capital of France?",[])["answer"])
             with patch.object(PROVIDER,"generate",side_effect=RuntimeError):
                 self.assertEqual(chat("AI match summaries",[])["mode"],"retrieval_fallback")
 

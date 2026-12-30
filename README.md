@@ -8,7 +8,7 @@ This is the existing React / Chakra UI portfolio with an additive, responsive AI
 - Optional Gemini generation, optional Gemini embeddings + local FAISS index, and optional LangGraph routing.
 - Explainable job description tech-skill coverage, documented skills vs. needs-validation and recommended resume category. The score is NOT an ATS score, hiring decision or qualification prediction.
 - Project explorer with high-level illustrative architecture and project-specific questions from each project card.
-- Interview inquiry form with explicit consent. Saved privately in backend SQLite; sends owner email only when SMTP is configured. Does not confirm a meeting.
+- Interview inquiry form with explicit consent. Saved privately in MongoDB when configured, otherwise in local SQLite; sends owner email only when SMTP is configured. Does not confirm a meeting.
 - The Full Stack + GenAI resume is the public default; additional private resumes are not automatically published.
 
 ## Quick start (local)
@@ -61,7 +61,7 @@ Your current deployment script invokes gh-pages and requires your authenticated 
 The public PDF is the Full Stack + GenAI resume. To publish other variants, add the approved PDFs to `public/` and set public build variables `REACT_APP_RESUME_REACT_NATIVE_URL` and `REACT_APP_RESUME_MERN_URL` to their public paths. `REACT_APP_RESUME_GENAI_URL` can override the default GenAI resume. Missing variants fall back to the public PDF and show that fallback explicitly.
 
 ## Interview inquiry / privacy
-Optional server environment: `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS or 465 TLS), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `OWNER_EMAIL`. Do not use a visitor-provided mail recipient. Review your email provider's authentication settings; configure your own authorized sender. No outbound email credentials are included. Incoming requests are kept in `DATA_DIR/requests.sqlite3`; protect the directory, use a persistent disk/database in production, and set a retention/deletion policy. Requests are never exposed through a public read API. Without SMTP, the UI records the inquiry and explicitly tells visitors to contact you too.
+Optional server environment: `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS or 465 TLS), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `OWNER_EMAIL`. Do not use a visitor-provided mail recipient. Review your email provider's authentication settings; configure your own authorized sender. No outbound email credentials are included. Incoming requests are kept in MongoDB when `MONGODB_URI` and `MONGODB_PASSWORD` are set (check with `python storage.py`), otherwise in `DATA_DIR/requests.sqlite3`; protect the directory, use a persistent disk/database in production, and set a retention/deletion policy. Requests are never exposed through a public read API. Without SMTP, the UI records the inquiry and explicitly tells visitors to contact you too.
 
 ## Tests
 ```bash

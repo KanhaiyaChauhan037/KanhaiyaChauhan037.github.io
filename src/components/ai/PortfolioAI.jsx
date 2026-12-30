@@ -27,7 +27,7 @@ function ResumeLink({ role, compact = false }) {
 }
 function Mode({ mode }) {
   if (!mode) return null;
-  return <span className="pai-mode">{mode === "gemini" ? "Gemini · portfolio sources" : mode === "retrieval_fallback" ? "Source-only fallback · AI unavailable" : "Source-only answer"}</span>;
+  return <span className="pai-mode">{mode === "gemini" ? "AI answer · checked against portfolio" : mode === "retrieval_fallback" ? "Source-only fallback · AI unavailable" : "Source-only answer"}</span>;
 }
 function Chat({ messages, input, setInput, loading, error, send, clear, onAction, context, clearContext }) {
   const end = useRef(null);

@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
 import re
-import sqlite3
 import smtplib
 import ssl
 import time
@@ -23,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from knowledge import PROFILE, PROVIDER
 from workflow import GRAPH, chat
 from job_match import analyze
+from storage import StorageError, backend_name, save_request
 
 app=FastAPI(title="Kanhaiya Portfolio API",version="1.0.0")
 origins=[x.strip() for x in os.getenv("ALLOWED_ORIGINS","http://localhost:3000,http://127.0.0.1:3000,https://kanhaiyachauhan037.github.io").split(",") if x.strip() and x.strip()!="*"]
@@ -102,6 +102,7 @@ def health():
     return {"status":"ok","mode":"gemini_configured" if PROVIDER.configured else "retrieval",
             "workflow":"langgraph" if GRAPH is not None else "deterministic",
             "semantic_requested":os.getenv("SEMANTIC_RETRIEVAL","false").lower()=="true",
+            "storage":backend_name(),
             "email_notifications_configured":bool(os.getenv("SMTP_HOST") and os.getenv("OWNER_EMAIL"))}
 
 @app.get("/api/projects")
@@ -117,13 +118,6 @@ def ask(body:ChatRequest):
 @app.post("/api/analyze-job")
 def job(body:JobRequest):
     return analyze(body.description)
-
-def db_connect():
-    directory=Path(os.getenv("DATA_DIR",str(Path(__file__).parent/"runtime")))
-    directory.mkdir(parents=True,exist_ok=True)
-    connection=sqlite3.connect(directory/"requests.sqlite3",timeout=5)
-    connection.execute("CREATE TABLE IF NOT EXISTS interview_requests (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT, email TEXT, company TEXT, role TEXT, availability TEXT, message TEXT)")
-    return connection
 
 def notify_owner(body,ref):
     host=os.getenv("SMTP_HOST")
@@ -159,11 +153,11 @@ def interview(body:InterviewRequest):
     if body.website:
         raise HTTPException(400,"Invalid submission.")
     reference=uuid.uuid4().hex[:12]
+    record={"id":reference,"created_at":datetime.now(timezone.utc).isoformat(),
+            **body.model_dump(include={"name","email","company","role","availability","message"})}
     try:
-        with db_connect() as db:
-            db.execute("INSERT INTO interview_requests VALUES (?,?,?,?,?,?,?,?)",
-              (reference,datetime.now(timezone.utc).isoformat(),body.name,body.email,body.company,body.role,body.availability,body.message))
-    except sqlite3.Error:
+        save_request(record)
+    except StorageError:
         raise HTTPException(503,"Could not save your request. Please contact Kanhaiya directly.")
     notified=notify_owner(body,reference)
     return {"reference":reference,"status":"received","notification":notified,

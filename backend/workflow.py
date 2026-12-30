@@ -13,13 +13,13 @@ def resume_kind(text):
 
 def classify(question):
     q=question.lower()
-    if re.search(r"\b(resume|cv)\b",q):
+    if re.search(r"\b(download|send|share|get|give|show|see|view|need|want|open)\b.*\b(resume|cv)\b|^\W*((his|the|a|kanhaiya'?s)\s+)?(resume|cv)\W*$",q):
         return "resume"
     if re.search(r"\b(schedule|book|arrange|request)\b.*\binterview\b|\binterview\b.*\b(schedule|book|arrange|request)\b",q):
         return "interview"
-    if re.search(r"\b(salary|ctc|notice period|joining|compensation|relocat\w*|availability)\b",q):
+    if re.search(r"\b(salary|ctc|notice period|joining (?:date|time|timeline)|how soon|compensation|relocat\w*|availability)\b",q):
         return "availability"
-    if re.search(r"^(hi|hello|hey|namaste)[!. ]*$",q.strip()):
+    if re.search(r"^\W*(hi|hello|hey|namaste)[!. ]*$",q.strip()):
         return "greeting"
     return "knowledge"
 
@@ -63,6 +63,46 @@ def lookup(state):
             docs=[pinned]+[d for d in docs if d["id"] not in others]
     return {"docs":docs}
 
+CONTACT=action("contact","Contact Kanhaiya")
+
+def source_answer(docs,mode="retrieval"):
+    """Portfolio text word for word, used when no AI is available."""
+    if not docs:
+        return respond("I couldn't find verified information about that in Kanhaiya's portfolio. Please contact him directly for details.",actions=[CONTACT],mode=mode)
+    text="\n\n".join(d["text"] for d in docs[:2])
+    if mode=="retrieval_fallback":
+        text="I can't write a direct answer right now. This is the closest information in Kanhaiya's portfolio:\n\n"+text
+    return respond(text,docs[:2],mode=mode)
+
+# Checked answers to common first questions are reused: faster, and it saves the Gemini quota.
+CACHE={}
+
+def ai_answer(question,docs,history):
+    key="" if history else " ".join(question.lower().split()).rstrip("?!. ")
+    if key in CACHE:
+        return CACHE[key]
+    result=write_and_check(question,docs,history)
+    if key and result["mode"]=="gemini" and result["sources"]:
+        if len(CACHE)>=200:
+            CACHE.pop(next(iter(CACHE)),None)
+        CACHE[key]=result
+    return result
+
+def write_and_check(question,docs,history):
+    """Gemini writes, then the answer is checked. Anything that can't be verified is never shown."""
+    try:
+        draft=PROVIDER.generate(question,docs,history)
+        if draft["kind"]=="off_topic":
+            return respond("I can only answer questions about Kanhaiya's work, skills, projects and experience. What would you like to know about him?",
+                           actions=[action("projects","Explore projects")],mode="gemini")
+        used=[d for i in draft["source_ids"] for d in DOCS if d["id"]==i]
+        complete=bool(draft["answer"]) and (bool(used) or draft["kind"]=="not_in_facts")
+        if complete and PROVIDER.verify(question,draft["answer"]):
+            return respond(draft["answer"],used,[CONTACT] if draft["kind"]=="not_in_facts" else [],mode="gemini")
+    except Exception:
+        return source_answer(docs,"retrieval_fallback")
+    return respond("I couldn't confirm an answer to that from Kanhaiya's portfolio, so I'd rather not guess. Please ask him directly.",actions=[CONTACT],mode="gemini")
+
 def answer(state):
     intent=state["intent"]
     q=state["question"]
@@ -82,18 +122,7 @@ def answer(state):
         result=respond(doc["text"],[doc],[action("contact","Contact Kanhaiya")])
     else:
         docs=state.get("docs",[])
-        if not docs:
-            result=respond("I couldn't find verified information about that in Kanhaiya's portfolio. Please contact him directly for details.",actions=[action("contact","Contact Kanhaiya")])
-        else:
-            fallback="\n\n".join(d["text"] for d in docs[:2])
-            mode="retrieval"
-            text=fallback
-            if PROVIDER.configured:
-                try:
-                    text=PROVIDER.generate(q,docs,state["history"]);mode="gemini"
-                except Exception:
-                    mode="retrieval_fallback"
-            result=respond(text,docs if mode=="gemini" else docs[:2],mode=mode)
+        result=ai_answer(q,docs,state["history"]) if PROVIDER.configured else source_answer(docs)
     return {"result":result}
 
 def make_graph():
