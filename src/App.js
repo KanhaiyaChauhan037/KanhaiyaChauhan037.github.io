@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import Header from "./components/Navbar";
 import Hero from "./components/Home";
 import About from "./components/About";
+import RoleFit from "./components/RoleFit";
 import Skills from "./pages/Skills";
 import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
@@ -48,6 +49,7 @@ function App() {
       <main>
         <Hero onOpenAI={openAssistant} />
         <About />
+        <RoleFit />
         <Skills />
         <Experience />
         <Projects onOpenAI={openAssistant} />

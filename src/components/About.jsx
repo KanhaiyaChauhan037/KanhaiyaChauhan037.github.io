@@ -30,17 +30,17 @@ function About() {
         <div className="about-grid">
           <Reveal className="card about-intro">
             <p className="about-lead">
-              I build web and mobile products, and the <em>Generative AI</em> features inside them.
+              I turn ideas into working products, with <em>AI where it helps</em>.
             </p>
             <p>
-              I'm based in Hyderabad, India, and work as a Software Developer at CricClubs India Pvt
-              Ltd, where I build customized client homepages and mobile applications, and develop
-              AI-generated cricket match summaries from live scorecard data.
+              I'm a Software Developer at CricClubs India, based in Hyderabad. I build client
+              homepages and mobile apps, work on live match features, and develop AI-generated match
+              summaries. Before that, I built web and mobile products at 86 Agency.
             </p>
             <p>
-              I specialize in MERN, Next.js and React Native, build REST APIs, and have integrated
-              services such as Agora and Firebase. I also have hands-on project exposure to RAG and
-              agentic AI with FastAPI, the Gemini API, LangGraph and FAISS.
+              On the AI side, I work with RAG, LangGraph and the Gemini API, with Python and FastAPI
+              behind them. I care about the details that make AI dependable: clear sources, sensible
+              fallbacks and proper testing.
             </p>
           </Reveal>
           <Reveal className="about-stats" delay={0.1}>

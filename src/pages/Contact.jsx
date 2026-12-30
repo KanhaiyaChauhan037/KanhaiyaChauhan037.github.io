@@ -8,8 +8,8 @@ function Contact() {
       <div className="wrap">
         <Reveal className="card contact-card">
           <div>
-            <h2>Let's build something with AI</h2>
-            <p>Have a role or a project in mind? Send me a message.</p>
+            <h2>Let's work together</h2>
+            <p>Hiring for an AI or full stack role, or planning a product? Send me a message.</p>
             <ul className="contact-list">
               <li><FiMail aria-hidden /><a id="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
               <li><FiPhone aria-hidden /><a id="contact-phone" href="tel:+918081043255">+91 80810 43255</a></li>

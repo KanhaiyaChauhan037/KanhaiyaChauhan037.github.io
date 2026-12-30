@@ -1,0 +1,82 @@
+/* The stage stays dark in both themes, so the colours here are fixed on purpose */
+.universe {
+  --orb: 56px;
+  --centre: 47%;
+  position: relative;
+  height: clamp(500px, 48vw, 600px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse 42% 58% at 50% 47%, rgb(249 115 22 / 0.24), transparent),
+    radial-gradient(ellipse 60% 80% at 14% 100%, rgb(190 24 93 / 0.24), transparent),
+    radial-gradient(ellipse 60% 80% at 88% 0%, rgb(124 58 237 / 0.2), transparent),
+    #0b0812;
+  color: #f8f5ff;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.universe-sky, .universe-orbits { position: absolute; inset: 0; width: 100%; height: 100%; }
+.universe-orbits { translate: var(--lean-x, 0) var(--lean-y, 0); }
+.universe-orbits ellipse { fill: none; stroke: url(#orbit-line); }
+
+.core {
+  position: absolute;
+  top: var(--centre);
+  left: 50%;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  translate: calc(-50% + var(--lean-x, 0px)) calc(-50% + var(--lean-y, 0px));
+  background: radial-gradient(circle at 32% 26%, #fed7aa, #f97316 40%, #9d174d);
+  color: #fff;
+  font-size: 48px;
+  box-shadow: 0 0 0 12px rgb(249 115 22 / 0.14), 0 0 0 28px rgb(249 115 22 / 0.07), 0 0 90px 16px rgb(249 115 22 / 0.55);
+}
+.core::after { content: ""; position: absolute; inset: 0; border: 2px solid #fb923c; border-radius: 50%; animation: core-pulse 3s ease-out infinite; }
+.core svg { animation: core-in 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }
+@keyframes core-pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes core-in { from { transform: scale(0) rotate(-90deg); } }
+
+/* The node's top edge sits on the orbit line and the logo is centred on it */
+.planet { position: absolute; top: var(--centre); left: 50%; padding-top: calc(var(--orb) * 0.5 * var(--size, 1) + 5px); transform-origin: 50% 0; will-change: transform; }
+.orb {
+  position: absolute;
+  top: calc(var(--orb) / -2);
+  left: calc(50% - var(--orb) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fb923c, #c2410c 48%, #9d174d);
+  color: #fff;
+  font-size: calc(var(--orb) * 0.5);
+  box-shadow: 0 0 0 calc(var(--near, 0) * 5px) rgb(251 146 60 / 0.75), 0 0 calc(14px + var(--near, 0) * 34px) rgb(249 115 22 / calc(0.35 + var(--near, 0) * 0.65));
+  transform: scale(var(--size, 1));
+}
+.orb.is-logo { background: radial-gradient(circle at 32% 24%, #fff 46%, #e6e0ee); }
+.orb img { width: 58%; height: 58%; object-fit: contain; pointer-events: none; }
+.planet b { display: block; padding: 2px 9px; border-radius: 999px; background: rgb(11 8 18 / 0.66); font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.planet:hover { z-index: 90 !important; }
+.planet:hover b { background: #fff; color: #9a3412; }
+
+@media (max-width: 1240px) {
+  .universe { --orb: 46px; }
+  .core { width: 86px; height: 86px; font-size: 38px; }
+  .planet b { font-size: 13px; }
+}
+/* Small screens: logos only, names are in the list below */
+@media (max-width: 1100px) {
+  .universe { --orb: 38px; height: 430px; border-radius: 24px; }
+  .core { width: 66px; height: 66px; font-size: 30px; }
+  .planet { width: var(--orb); }
+  .planet b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .core::after, .core svg { animation: none; }
+}

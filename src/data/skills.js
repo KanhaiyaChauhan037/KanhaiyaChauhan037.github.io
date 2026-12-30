@@ -1,26 +1,32 @@
-import { FaAws, FaBrain, FaDatabase, FaProjectDiagram, FaSitemap } from "react-icons/fa";
+import { FaBrain, FaDatabase, FaProjectDiagram, FaSitemap } from "react-icons/fa";
 import {
   FiActivity,
   FiFileText,
   FiGitMerge,
   FiImage,
   FiLayers,
-  FiLink2,
   FiRefreshCw,
   FiSearch,
-  FiServer,
-  FiShare2,
   FiTool,
   FiZap,
 } from "react-icons/fi";
-import { HiSparkles } from "react-icons/hi";
-import { SiOpenai } from "react-icons/si";
-import { TbApi, TbDatabase, TbFileSearch, TbGauge, TbPlug, TbPlugConnected, TbPrompt, TbRobot, TbVector } from "react-icons/tb";
+import { TbApi, TbFileSearch, TbGauge, TbPlugConnected, TbPrompt, TbRobot, TbVector } from "react-icons/tb";
+
+import aws from "../Images/logos/aws.svg";
+import gemini from "../Images/logos/gemini.svg";
+import langchain from "../Images/logos/langchain.svg";
+import langgraph from "../Images/logos/langgraph.svg";
+import mcp from "../Images/logos/mcp.svg";
+import openai from "../Images/logos/openai.svg";
+import pinecone from "../Images/logos/pinecone.png";
+import qdrant from "../Images/logos/qdrant.svg";
 
 const devicon = (name, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-${variant}.svg`;
 
 const logo = (title, name, variant) => ({ title, src: devicon(name, variant) });
+
+const image = (title, src) => ({ title, src });
 
 const glyph = (title, icon) => ({ title, icon });
 
@@ -75,8 +81,8 @@ const skillCategories = [
       glyph("LLMs", FaBrain),
       glyph("LLM Integration", TbPlugConnected),
       glyph("Prompt Engineering", TbPrompt),
-      glyph("Gemini API", HiSparkles),
-      glyph("OpenAI API", SiOpenai),
+      image("Gemini API", gemini),
+      image("OpenAI API", openai),
       glyph("Multimodal AI", FiImage),
       glyph("AI Match Summaries", FiFileText),
     ],
@@ -85,11 +91,11 @@ const skillCategories = [
     key: "agentic",
     title: "Agentic AI",
     skills: [
-      glyph("LangChain", FiLink2),
-      glyph("LangGraph", FiShare2),
+      image("LangChain", langchain),
+      image("LangGraph", langgraph),
       glyph("AI Agents", TbRobot),
       glyph("Tool Calling", FiTool),
-      glyph("MCP", TbPlug),
+      image("MCP", mcp),
     ],
   },
   {
@@ -118,8 +124,8 @@ const skillCategories = [
     title: "Vector Databases & Search",
     skills: [
       glyph("FAISS", FaDatabase),
-      glyph("Qdrant", TbDatabase),
-      glyph("Pinecone", FiServer),
+      image("Qdrant", qdrant),
+      image("Pinecone", pinecone),
       glyph("Vector Search", FiZap),
     ],
   },
@@ -127,7 +133,7 @@ const skillCategories = [
     key: "devops",
     title: "Cloud & DevOps",
     skills: [
-      glyph("AWS", FaAws),
+      image("AWS", aws),
       logo("Docker", "docker"),
       logo("GitHub Actions", "githubactions"),
       glyph("CI/CD", FiGitMerge),
