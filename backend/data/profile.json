@@ -1,0 +1,363 @@
+{
+  "candidate": "Kanhaiya Chauhan",
+  "documents": [
+    {
+      "id": "profile",
+      "title": "Professional profile",
+      "source": "Public resume",
+      "text": "Kanhaiya Chauhan is a Full Stack Developer focused on Generative AI (GenAI), based in Hyderabad, India. He has 3+ years of experience building client-specific web and mobile applications using MERN, Next.js and React Native. He is experienced in REST API development and AI-generated cricket match summaries, with hands-on RAG and agentic AI project exposure.",
+      "keywords": "about introduction who tell me yourself experience hire why candidate location summary"
+    },
+    {
+      "id": "skills",
+      "title": "Technical skills",
+      "source": "Candidate-provided skills and public resume",
+      "text": "Programming languages: JavaScript, TypeScript, Python. Frontend: React.js, Next.js, HTML5, CSS3, Tailwind CSS, Redux Toolkit. Mobile development: React Native, Android, iOS, Expo. Backend: Node.js, Express.js, FastAPI, REST APIs, WebSockets, Socket.io. Generative AI: LLMs, LLM integration, prompt engineering, Gemini API, OpenAI API, multimodal AI, AI match summaries. Agentic AI: LangChain, LangGraph, AI agents, tool calling, MCP. RAG: embeddings, semantic search, document retrieval. Databases: MongoDB, PostgreSQL, MySQL, Firebase, Redis. Vector databases and search: FAISS, Qdrant, Pinecone, vector search. Cloud and DevOps: AWS, Docker, GitHub Actions, CI/CD, Vercel. Testing: Jest, Vitest, Playwright, Postman. Software engineering: system design, microservices, performance optimization, Agile, Git, GitHub.",
+      "keywords": "skills skill stack technologies technical expertise strengths programming frameworks languages tools"
+    },
+    {
+      "id": "cricclubs",
+      "title": "CricClubs India",
+      "source": "Public resume",
+      "text": "Software Developer at CricClubs India Pvt Ltd in Hyderabad from December 2025 to present. He built 35+ customized client homepages using Next.js and TypeScript, supporting client-specific layouts, branding, subdomains and custom domain configurations, and 55+ customized Android and iOS applications using React Native. He implemented win-prediction functionality and collaborated on live commentary, live scoring and real-time match updates. He developed AI-generated cricket match summaries using live scorecard data, integrated REST APIs and real-time data with Redux Toolkit and RTK Query, and supported feature delivery with automated testing and AI-assisted development tools.",
+      "keywords": "current employer work experience job company role cricket scoring mobile homepages"
+    },
+    {
+      "id": "genai",
+      "title": "CricClubs AI Match Summaries",
+      "source": "Public resume",
+      "text": "Kanhaiya developed AI-generated cricket match summaries at CricClubs using live scorecard data, producing readable match summaries from match data as part of the sports application. His resume lists large language models (LLMs), LLM integration and AI match summaries as Generative AI skills. The exact model, prompt design and production infrastructure are not documented.",
+      "keywords": "artificial intelligence ai genai generative llm model match summaries experience project architecture ai experience"
+    },
+    {
+      "id": "recruiter",
+      "title": "AI Recruiter Portfolio",
+      "source": "Public resume",
+      "text": "Kanhaiya built an AI Recruiter Portfolio with Python, FastAPI, React and RAG. It provides resume-based retrieval and job-fit analysis. He designed a RAG architecture supporting the Gemini API, LangGraph and FAISS. This project reflects hands-on exposure to prompt engineering, embeddings, vector search and agentic AI.",
+      "keywords": "ai experience rag retrieval augmented generation agentic agent fastapi python gemini langgraph faiss embeddings vector search prompt engineering recruiter portfolio project architecture ai experience ai experience"
+    },
+    {
+      "id": "portal",
+      "title": "CricClubs Public Portal",
+      "source": "Public resume",
+      "text": "On the CricClubs Public Portal, Kanhaiya built reusable league management and client-specific public portal modules using Next.js, TypeScript and REST APIs, with custom homepage and domain support.",
+      "keywords": "public portal league management modules custom domain homepage project architecture"
+    },
+    {
+      "id": "projects",
+      "title": "Key projects",
+      "source": "Public resume",
+      "text": "Kanhaiya's key projects are CricClubs AI Match Summaries (Generative AI, live scorecard data), AI Recruiter Portfolio (Python, FastAPI, React, RAG), CricClubs Public Portal (Next.js, TypeScript, REST APIs) and LogyXPS (React.js, Node.js, MongoDB, Redux). His portfolio also lists CricArabia, EMS Connect and earlier MERN and frontend projects.",
+      "keywords": "projects project worked built key work portfolio"
+    },
+    {
+      "id": "86agency",
+      "title": "86 Agency",
+      "source": "Public resume",
+      "text": "Senior Software Developer at 86 Agency in Gurugram, April 2024 to November 2025. He developed production web and mobile applications using React.js, Next.js, React Native and Node.js; developed backend API modules and integrated third-party services, including Agora and Firebase; and built reusable UI components, worked with QA on testing and supported application deployments.",
+      "keywords": "previous company senior agency work experience"
+    },
+    {
+      "id": "castellum",
+      "title": "Castellum Labs",
+      "source": "Public resume",
+      "text": "Frontend Developer at Castellum Labs in Hyderabad, January to February 2024. He developed React.js security dashboards and REST API integrations for threat intelligence visualization.",
+      "keywords": "dashboard cybersecurity security threat intelligence"
+    },
+    {
+      "id": "valentine",
+      "title": "Valentine Saga",
+      "source": "Public resume",
+      "text": "Full Stack Developer (Internship) at Valentine Saga in Delhi, July to December 2023. He built full stack MERN applications and supported backend integration, deployment and analytics.",
+      "keywords": "intern internship mern analytics deployment"
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "source": "Public resume",
+      "text": "Full Stack Web Development at Masai School, April 2022 to December 2022. Bachelor of Arts at SUKSN University, August 2019 to April 2022.",
+      "keywords": "education study degree qualification school college university training"
+    },
+    {
+      "id": "availability",
+      "title": "Recruitment information",
+      "source": "Contact section",
+      "text": "Recruiters can use the contact section to discuss current availability, joining timeline, compensation, relocation and interview arrangements. No current availability or salary is published in this AI knowledge base. Interview requests are inquiries, not confirmed bookings.",
+      "keywords": "notice period salary ctc compensation joining availability relocate relocation interview schedule contact email phone"
+    },
+    {
+      "id": "cricarabia",
+      "title": "CricArabia",
+      "source": "Existing portfolio project",
+      "text": "A cricket application with live scores and real-time match updates, player statistics and tournament information. Uses React, Next.js, RTK Query, Node.js and Socket.io. Candidate contribution includes responsive web interfaces and real-time cricket features.",
+      "keywords": "project cric arabia cricket architecture"
+    },
+    {
+      "id": "logyxps",
+      "title": "LogyXPS",
+      "source": "Public resume and portfolio",
+      "text": "LogyXPS is a shipping platform built with React.js, Node.js, MongoDB and Redux. Kanhaiya worked on shipping platform workflows and third-party e-commerce integrations, including Shopify and WooCommerce order synchronization.",
+      "keywords": "logistics shipping ecommerce orders project logyxps architecture"
+    },
+    {
+      "id": "ems",
+      "title": "EMS Connect",
+      "source": "Existing portfolio project",
+      "text": "Cross-platform enterprise meeting application. Uses React Native, Node.js, Firebase and Agora. Candidate worked on backend modules, video calling functionality and notification features.",
+      "keywords": "ems connect meeting video call enterprise project architecture"
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "source": "Public resume",
+      "text": "Kanhaiya's Full Stack Developer and Generative AI resume is available for download. Recruiters can request a role-specific version if needed.",
+      "keywords": "cv resume download pdf profile document"
+    },
+    {
+      "id": "shopping",
+      "title": "E-Commerce Shopping Platform",
+      "source": "Existing portfolio project",
+      "text": "MERN shopping application with product browsing, cart, account and checkout features. Technologies: React, Node.js, Express.js, MongoDB, Razorpay. Individual project; the public portfolio lists authentication, catalog and checkout features.",
+      "keywords": "E-Commerce Shopping Platform project architecture shopping ecommerce"
+    },
+    {
+      "id": "email",
+      "title": "Email Marketing Platform",
+      "source": "Existing portfolio project",
+      "text": "Team project featuring campaign management, template tools and analytics. Technologies: React, Node.js, MongoDB, Chakra UI. Worked as part of a group; exact individual responsibilities are not specified.",
+      "keywords": "Email Marketing Platform project architecture MailChimp email automation"
+    },
+    {
+      "id": "cosmetics",
+      "title": "Cosmetics E-Commerce",
+      "source": "Existing portfolio project",
+      "text": "Team-built cosmetics storefront with filtering, cart and account workflows. Technologies: React, Node.js, MongoDB, Firebase. Group project; exact individual contribution is not specified.",
+      "keywords": "Cosmetics E-Commerce project architecture MyGlamm cosmetics"
+    },
+    {
+      "id": "video",
+      "title": "Video Browsing Project",
+      "source": "Existing portfolio project",
+      "text": "Individual responsive video browser project with search and player features. Technologies: HTML, CSS, JavaScript. The portfolio lists this as an individual frontend project.",
+      "keywords": "Video Browsing Project project architecture YouTube video"
+    },
+    {
+      "id": "jobportal",
+      "title": "Job Portal Project",
+      "source": "Existing portfolio project",
+      "text": "Team-built job listing and filtering interface with profiles and applications. Technologies: HTML, CSS, JavaScript. Group project; exact individual responsibilities are not specified.",
+      "keywords": "Job Portal Project project architecture Indeed job portal"
+    }
+  ],
+  "projects": [
+    {
+      "id": "genai",
+      "title": "CricClubs AI Match Summaries",
+      "category": "Generative AI",
+      "description": "Generates readable cricket match summaries from live scorecard data.",
+      "stack": [
+        "Generative AI",
+        "LLM integration",
+        "Live scorecard data"
+      ],
+      "contribution": "Worked on generating readable match summaries from match data as part of the sports application.",
+      "architecture": [
+        "Live scorecard data",
+        "AI summary generation",
+        "Application experience"
+      ],
+      "link": null
+    },
+    {
+      "id": "recruiter",
+      "title": "AI Recruiter Portfolio",
+      "category": "Generative AI",
+      "description": "Resume-based retrieval and job-fit analysis for recruiters.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "RAG",
+        "Gemini API",
+        "LangGraph",
+        "FAISS"
+      ],
+      "contribution": "Built resume-based retrieval and job-fit analysis; designed a RAG architecture supporting Gemini API, LangGraph and FAISS.",
+      "architecture": [
+        "React assistant interface",
+        "FastAPI backend",
+        "Retrieval and optional Gemini generation"
+      ],
+      "link": null
+    },
+    {
+      "id": "portal",
+      "title": "CricClubs Public Portal",
+      "category": "Frontend",
+      "description": "Reusable league management and client-specific public portal modules.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "REST APIs"
+      ],
+      "contribution": "Built reusable league management and client-specific public portal modules with custom homepage and domain support.",
+      "architecture": [
+        "Next.js / TypeScript portal",
+        "REST APIs",
+        "Client-specific homepage and domain configuration"
+      ],
+      "link": null
+    },
+    {
+      "id": "logyxps",
+      "title": "LogyXPS",
+      "category": "Full Stack",
+      "description": "Shipping platform with third-party e-commerce integrations.",
+      "stack": [
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "Redux"
+      ],
+      "contribution": "Worked on shipping platform workflows and third-party e-commerce integrations.",
+      "architecture": [
+        "React UI",
+        "Node.js services",
+        "MongoDB and commerce integrations"
+      ],
+      "link": "https://www.logyxps.com/"
+    },
+    {
+      "id": "cricarabia",
+      "title": "CricArabia",
+      "category": "Full Stack",
+      "description": "Live cricket scores, match updates and player statistics.",
+      "stack": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Socket.io"
+      ],
+      "contribution": "Worked on responsive web interfaces and real-time cricket features.",
+      "architecture": [
+        "React / Next.js UI",
+        "API and real-time updates",
+        "Cricket data"
+      ],
+      "link": "https://cricarabia.com/"
+    },
+    {
+      "id": "ems",
+      "title": "EMS Connect",
+      "category": "Mobile",
+      "description": "Cross-platform internal communication and meeting application.",
+      "stack": [
+        "React Native",
+        "Node.js",
+        "Firebase",
+        "Agora"
+      ],
+      "contribution": "Worked on backend modules, video calling and notifications.",
+      "architecture": [
+        "React Native app",
+        "Backend modules",
+        "Agora / Firebase integrations"
+      ],
+      "link": null
+    },
+    {
+      "id": "shopping",
+      "title": "E-Commerce Shopping Platform",
+      "category": "Full Stack",
+      "description": "MERN shopping application with product browsing, cart, account and checkout features.",
+      "stack": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Razorpay"
+      ],
+      "contribution": "Individual project; the public portfolio lists authentication, catalog and checkout features.",
+      "architecture": [
+        "React interface",
+        "Node/Express API",
+        "MongoDB and checkout"
+      ],
+      "link": "https://shoppingbykc.vercel.app/"
+    },
+    {
+      "id": "email",
+      "title": "Email Marketing Platform",
+      "category": "Full Stack",
+      "description": "Team project featuring campaign management, template tools and analytics.",
+      "stack": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Chakra UI"
+      ],
+      "contribution": "Worked as part of a group; exact individual responsibilities are not specified.",
+      "architecture": [
+        "React interface",
+        "API and email service",
+        "Campaign data"
+      ],
+      "link": "https://emailomatic.netlify.app/"
+    },
+    {
+      "id": "cosmetics",
+      "title": "Cosmetics E-Commerce",
+      "category": "Full Stack",
+      "description": "Team-built cosmetics storefront with filtering, cart and account workflows.",
+      "stack": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Firebase"
+      ],
+      "contribution": "Group project; exact individual contribution is not specified.",
+      "architecture": [
+        "React storefront",
+        "Backend APIs",
+        "Database / Firebase"
+      ],
+      "link": "https://whitefeather.netlify.app/"
+    },
+    {
+      "id": "video",
+      "title": "Video Browsing Project",
+      "category": "Frontend",
+      "description": "Individual responsive video browser project with search and player features.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "contribution": "The portfolio lists this as an individual frontend project.",
+      "architecture": [
+        "HTML structure",
+        "CSS styling",
+        "JavaScript interactions"
+      ],
+      "link": "https://superlative-naiad-db20cb.netlify.app/"
+    },
+    {
+      "id": "jobportal",
+      "title": "Job Portal Project",
+      "category": "Frontend",
+      "description": "Team-built job listing and filtering interface with profiles and applications.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "contribution": "Group project; exact individual responsibilities are not specified.",
+      "architecture": [
+        "HTML interface",
+        "CSS layout",
+        "JavaScript search and filtering"
+      ],
+      "link": "https://chic-starship-330803.netlify.app/"
+    }
+  ]
+}

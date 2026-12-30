@@ -1,0 +1,37 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  opacity: 0;
+}
+html.has-cursor .cursor { opacity: 1; }
+html.has-cursor,
+html.has-cursor *:not(input):not(textarea) { cursor: none !important; }
+
+.cursor canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cursor-ring, .cursor-dot { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+
+.cursor-ring span, .cursor-dot span {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, opacity 0.15s ease;
+}
+.cursor-ring span {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #f97316;
+  box-shadow: 0 0 16px rgb(249 115 22 / 0.45);
+}
+.cursor-dot span {
+  width: 10px;
+  height: 10px;
+  background: #ea580c;
+  box-shadow: 0 0 0 1.5px #fff, 0 0 12px rgb(249 115 22 / 0.9);
+}
+
+html.cursor-link .cursor-ring span { width: 60px; height: 60px; background-color: rgb(249 115 22 / 0.18); }
+html.cursor-link .cursor-dot span { width: 8px; height: 8px; background: #fff; box-shadow: 0 0 0 1.5px #7c2d12; }
+html.cursor-down .cursor-ring span { width: 26px; height: 26px; background-color: rgb(236 72 153 / 0.35); }
+html.cursor-text .cursor-ring span, html.cursor-text .cursor-dot span { opacity: 0; }
