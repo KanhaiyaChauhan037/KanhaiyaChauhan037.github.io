@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/static/css/main.c91f98c5.css",
+    "main.js": "/static/js/main.1877e601.js",
+    "static/js/787.128fc6e9.chunk.js": "/static/js/787.128fc6e9.chunk.js",
+    "static/media/cricarabia.jpg": "/static/media/cricarabia.98a3710e820fa80c4ff1.jpg",
+    "static/media/youtube.jpg": "/static/media/youtube.303f1f373b9d9829de26.jpg",
+    "static/media/ems.jpg": "/static/media/ems.05e3886d637cfa52784d.jpg",
+    "static/media/myglamm.jpg": "/static/media/myglamm.ac2cce1af49dca6b65d5.jpg",
+    "static/media/shopping.jpg": "/static/media/shopping.e5cc5cdb3d3c706a43a2.jpg",
+    "static/media/logyxps.jpg": "/static/media/logyxps.f58950d2d779224c51da.jpg",
+    "static/media/mailchimp.jpg": "/static/media/mailchimp.be2cf1126e3de0046326.jpg",
+    "static/media/indeed.jpg": "/static/media/indeed.3e94d463b48c674704cd.jpg",
+    "index.html": "/index.html",
+    "main.c91f98c5.css.map": "/static/css/main.c91f98c5.css.map",
+    "main.1877e601.js.map": "/static/js/main.1877e601.js.map",
+    "787.128fc6e9.chunk.js.map": "/static/js/787.128fc6e9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c91f98c5.css",
+    "static/js/main.1877e601.js"
+  ]
+}
